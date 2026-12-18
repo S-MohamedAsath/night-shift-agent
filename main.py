@@ -61,6 +61,12 @@ def main():
     data = load_checkpoint()
     done = data["done"]
     cycles_done = data["cycles_done"]
+        # Validate checkpoint value
+        try:
+        cycles_done = int(cycles_done)
+        except (ValueError, TypeError):
+        cycles_done = 0
+        cycles_done = max(0, min(cycles_done, TOTAL_CYCLES))
     news = get_ai_news()
 
     for cycle in range(cycles_done + 1, TOTAL_CYCLES + 1):
