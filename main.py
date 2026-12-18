@@ -66,10 +66,8 @@ def main():
         cycles_done = int(cycles_done)
         except (ValueError, TypeError):
         cycles_done = 0
-        cycles_done = max(0, min(cycles_done, TOTAL_CYCLES))
-    news = get_ai_news()
-
-    for cycle in range(cycles_done + 1, TOTAL_CYCLES + 1):
+        safe_cycles_done = max(0, min(cycles_done, TOTAL_CYCLES))
+        for cycle in range(safe_cycles_done + 1, TOTAL_CYCLES + 1):
         log(f"--- CYCLE {cycle}/{TOTAL_CYCLES} STARTED ---")
         for task in TASKS:
             task_id = f"Cycle {cycle} - {task}"
